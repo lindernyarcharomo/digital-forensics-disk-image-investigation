@@ -71,3 +71,26 @@ The investigation followed a systematic forensic approach to examine the supplie
 - Examined the decrypted ledger and its contents.
 - Identified the information required to establish the final challenge result.
 - Documented the findings and the investigative process.
+
+## 4.0 Key Findings and Technical Analysis
+The investigation revealed several digital artefacts that contributed to the recovery of the hidden encrypted ledger.
+
+### 4.1 Disk Partition and Filesystem Identification
+The disk image contained multiple partitions, including a Linux filesystem partition. The partition offset was identified using `mmls`, allowing subsequent filesystem examination using the Sleuth Kit tools.
+
+### 4.2 Filesystem Artefacts and Slack Space
+Examination of the user's home directory revealed notes, email artefacts and IRC logs containing investigative clues.
+The first note (`1.txt`) contained additional data within its filesystem slack space. This data was extracted using `icat` with the slack-space option and subsequently analysed to recover cryptographic parameters. 
+
+### 4.3 Steganographic Data Recovery
+Several bitmap images were identified in the user's gallery directory. Steghide revealed encrypted files embedded within the images.
+One image required additional passphrase analysis. A candidate wordlist was generated using League of Legends champion names. Stegseek identified a matching passphrase, enabling the recovery of an additional encrypted ledger file.
+
+### 4.4 Cryptographic Parameter Recovery
+The extracted slack-space data was processed using a Python script (`decode_phi.py`). This revealed the cryptographic parameters required for decryption, including the salt, encryption key and initialization vector (IV).
+
+### 4.5 Final Evidence Recovery
+The recovered cryptographic parameters were used to decrypt the encrypted ledger. The resulting plaintext contained account-related information, leading to the successful recovery of the challenge flag.
+
+### 4.6 Investigation Outcome
+The investigation successfully demonstrated how disk image analysis, filesystem artefact examination, steganography, scripting and cryptographic analysis can be combined to recover concealed digital information.
