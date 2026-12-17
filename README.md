@@ -94,3 +94,18 @@ The recovered cryptographic parameters were used to decrypt the encrypted ledger
 
 ### 4.6 Investigation Outcome
 The investigation successfully demonstrated how disk image analysis, filesystem artefact examination, steganography, scripting and cryptographic analysis can be combined to recover concealed digital information.
+
+## 5.0 Conclusion
+The UnforgottenBits investigation demonstrated how digital forensic techniques can be used to examine disk images, identify relevant filesystem artefacts and recover concealed information.
+By combining disk partition analysis, filesystem examination, steganography, Python scripting and cryptographic decryption, the investigation successfully recovered the hidden encrypted ledger and established the final challenge result.
+The exercise reinforced the importance of systematic evidence examination, analytical reasoning and understanding how different forensic techniques can complement one another.
+
+## 6.0 Lessons Learned
+Through this investigation, I strengthened my practical understanding of:
+- Disk image examination and partition analysis.
+- Filesystem structures, inode metadata and slack space.
+- Recovery and analysis of hidden data using steganography.
+- Developing candidate wordlists for passphrase analysis.
+- Python scripting for processing recovered information.
+- Cryptographic concepts and AES decryption.
+- Documenting forensic procedures and investigative findings.
